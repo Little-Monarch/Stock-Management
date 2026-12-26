@@ -1,15 +1,15 @@
-# 📦 Site de gestion de stock
+# 📦 Stock Management Website
 
-Application web complète de gestion de stock (inventaire) développée en **PHP + MySQL**, avec interface Bootstrap 5.
+A complete web application for stock (inventory) management built with **PHP + MySQL**, featuring a Bootstrap 5 interface.
 
-## 🎯 Fonctionnalités
+## 🎯 Features
 
-- **Tableau de bord** : nombre de produits, valeur totale du stock, alertes stock bas, ruptures
-- **Produits** : liste, recherche, filtre par catégorie, ajout, modification, suppression
-- **Mouvements de stock** : entrées et sorties avec historique daté
-- **Alertes** : produits en stock bas et en rupture de stock
-- **Catégories** : gestion des catégories de produits
-- **Design responsive** : utilisable sur ordinateur, tablette et mobile
+- **Dashboard**: product count, total stock value, low stock alerts, out-of-stock items
+- **Products**: list, search, category filter, add, edit, delete
+- **Stock movements**: stock in and stock out with dated history
+- **Alerts**: low stock and out-of-stock products
+- **Categories**: manage product categories
+- **Responsive design**: works on desktop, tablet and mobile
 
 ## 🛠️ Technologies
 
@@ -17,24 +17,24 @@ Application web complète de gestion de stock (inventaire) développée en **PHP
 - MySQL / MariaDB
 - Apache
 - Bootstrap 5 (via CDN)
-- PDO pour l'accès base de données (sécurisé contre les injections SQL)
+- PDO for database access (safe against SQL injections)
 
-## 📁 Structure du projet
+## 📁 Project structure
 
 ```
-gestion_stock/
-├── database.sql              # Schéma et données d'exemple
-├── config.php                # Connexion à la base de données
-├── index.php                 # Tableau de bord
-├── produits.php              # Liste des produits
-├── ajouter_produit.php       # Ajouter un produit
-├── modifier_produit.php      # Modifier un produit
-├── supprimer_produit.php     # Supprimer un produit
-├── entree_stock.php          # Entrée de stock
-├── sortie_stock.php          # Sortie de stock
-├── mouvements.php            # Historique des mouvements
-├── categories.php            # Gestion des catégories
-├── alertes.php               # Alertes stock bas / rupture
+stock_management/
+├── database.sql              # Schema and sample data
+├── config.example.php        # Database connection template
+├── index.php                 # Dashboard
+├── products.php              # Product list
+├── add_product.php           # Add a product
+├── edit_product.php          # Edit a product
+├── delete_product.php        # Delete a product
+├── stock_in.php              # Stock in
+├── stock_out.php             # Stock out
+├── movements.php             # Movement history
+├── categories.php            # Category management
+├── alerts.php                # Low stock / out-of-stock alerts
 ├── includes/
 │   ├── header.php
 │   ├── navbar.php
@@ -45,61 +45,61 @@ gestion_stock/
 └── README.md
 ```
 
-## 🚀 Installation rapide
+## 🚀 Quick start
 
-### 1. Créer la base de données
+### 1. Create the database
 
-Importez le fichier `database.sql` dans phpMyAdmin ou en ligne de commande :
+Import the `database.sql` file into phpMyAdmin or via the command line:
 
 ```bash
 mysql -u root -p < database.sql
 ```
 
-Cela crée la base `gestion_stock`, les tables et insère des données d'exemple.
+This creates the `stock_management` database, its tables and inserts sample data.
 
-### 2. Configurer l'accès MySQL
+### 2. Configure MySQL access
 
-Le fichier `config.php` n'est pas versionné (il contient votre mot de passe). Copiez le modèle puis adaptez-le :
+The `config.php` file is not versioned (it contains your password). Copy the template and adjust it:
 
 ```bash
 cp config.example.php config.php
 ```
 
-Puis éditez `config.php` si votre utilisateur MySQL a un mot de passe :
+Then edit `config.php` if your MySQL user has a password:
 
 ```php
 define('DB_USER', 'root');
-define('DB_PASS', 'VOTRE_MOT_DE_PASSE');
+define('DB_PASS', 'YOUR_MYSQL_PASSWORD');
 ```
 
-### 3. Déployer sur Apache
+### 3. Deploy on Apache
 
-Copiez le dossier `gestion_stock` dans le répertoire racine de votre serveur web :
+Copy the project folder into your web server's document root:
 
 ```bash
-sudo cp -r gestion_stock /var/www/html/
+sudo cp -r stock_management /var/www/html/
 ```
 
-Puis assurez-vous que Apache peut lire les fichiers :
+Then make sure Apache can read the files:
 
 ```bash
-sudo chown -R www-data:www-data /var/www/html/gestion_stock
+sudo chown -R www-data:www-data /var/www/html/stock_management
 ```
 
-### 4. Accéder au site
+### 4. Open the website
 
-Ouvrez votre navigateur sur :
+Open your browser at:
 
 ```
-http://localhost/gestion_stock/
+http://localhost/stock_management/
 ```
 
-## 🔐 Sécurité
+## 🔐 Security
 
-- Requêtes préparées (PDO) → protection contre les injections SQL
-- Échappement des affichages (`htmlspecialchars`) → protection XSS
-- Transactions pour les mouvements de stock (cohérence des données)
+- Prepared statements (PDO) → protection against SQL injections
+- Output escaping (`htmlspecialchars`) → XSS protection
+- Transactions for stock movements (data consistency)
 
-## 📄 Licence
+## 📄 License
 
-Projet réalisé à des fins pédagogiques dans le cadre d'un projet CMS / gestion de stock.
+Educational project realized as part of a CMS / stock management assignment.

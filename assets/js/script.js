@@ -1,7 +1,7 @@
-// Gestion de Stock - Scripts personnalisés
+// Stock Management - Custom scripts
 
 document.addEventListener('DOMContentLoaded', function () {
-    // Masquer automatiquement les alertes après 5 secondes
+    // Automatically hide alerts after 5 seconds
     const alerts = document.querySelectorAll('.alert');
     alerts.forEach(function (alert) {
         setTimeout(function () {
@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 5000);
     });
 
-    // Formatage des prix (espace comme séparateur des milliers)
+    // Price formatting (dot as decimal separator)
     const priceInputs = document.querySelectorAll('input[data-mask="price"]');
     priceInputs.forEach(function (input) {
         input.addEventListener('blur', function () {

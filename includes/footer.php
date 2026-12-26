@@ -2,7 +2,7 @@
 
     <footer class="bg-light text-center text-muted py-4 mt-5 border-top">
         <div class="container">
-            <p class="mb-0">&copy; <?= date('Y') ?> Gestion de Stock - Application de gestion d'inventaire</p>
+            <p class="mb-0">&copy; <?= date('Y') ?> Stock Management - Inventory management application</p>
         </div>
     </footer>
 

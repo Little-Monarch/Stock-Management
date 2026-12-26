@@ -1,9 +1,9 @@
 /* ============================================================
-   Gestion de Stock - Styles personnalisés
+   Stock Management - Custom styles
    ============================================================ */
 
 body {
-    padding-top: 72px; /* espace pour la navbar fixe */
+    padding-top: 72px; /* space for the fixed navbar */
     background-color: #f8f9fa;
 }
 
@@ -43,14 +43,14 @@ body {
     margin-top: auto;
 }
 
-/* Badge de stock */
+/* Stock badge */
 .stock-badge {
     font-weight: 700;
     width: 2.5rem;
     text-align: center;
 }
 
-/* Alerte visuelle */
+/* Visual alert */
 .alert {
     border-radius: 0.6rem;
 }

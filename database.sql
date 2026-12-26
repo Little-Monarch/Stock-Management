@@ -1,66 +1,66 @@
 -- ============================================================
--- Base de données : gestion de stock - Supermarché
+-- Database: stock_management - Supermarket inventory
 -- ============================================================
-CREATE DATABASE IF NOT EXISTS gestion_stock CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE gestion_stock;
+CREATE DATABASE IF NOT EXISTS stock_management CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE stock_management;
 
 -- --------------------------------------------------------
--- Table : catégories
+-- Table: categories
 -- --------------------------------------------------------
 CREATE TABLE categories (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(100) NOT NULL,
+    name VARCHAR(100) NOT NULL,
     description VARCHAR(255),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
--- Table : produits
+-- Table: products
 -- --------------------------------------------------------
-CREATE TABLE produits (
+CREATE TABLE products (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    categorie_id INT NULL,
+    category_id INT NULL,
     reference VARCHAR(50) NOT NULL UNIQUE,
-    nom VARCHAR(150) NOT NULL,
+    name VARCHAR(150) NOT NULL,
     description TEXT,
-    quantite INT NOT NULL DEFAULT 0,
-    stock_min INT NOT NULL DEFAULT 5,
-    prix_unitaire DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    quantity INT NOT NULL DEFAULT 0,
+    min_stock INT NOT NULL DEFAULT 5,
+    unit_price DECIMAL(12,2) NOT NULL DEFAULT 0.00,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (categorie_id) REFERENCES categories(id) ON DELETE SET NULL
+    FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
--- Table : mouvements de stock
+-- Table: stock_movements
 -- --------------------------------------------------------
-CREATE TABLE mouvements_stock (
+CREATE TABLE stock_movements (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    produit_id INT NOT NULL,
-    type ENUM('entree','sortie') NOT NULL,
-    quantite INT NOT NULL,
-    date_mouvement TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    motif VARCHAR(255),
-    utilisateur VARCHAR(100) DEFAULT 'admin',
-    FOREIGN KEY (produit_id) REFERENCES produits(id) ON DELETE CASCADE
+    product_id INT NOT NULL,
+    type ENUM('in','out') NOT NULL,
+    quantity INT NOT NULL,
+    movement_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    reason VARCHAR(255),
+    user VARCHAR(100) DEFAULT 'admin',
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
--- Données d'exemple - Supermarché (prix en DA)
+-- Sample data - Supermarket (prices in DA)
 -- --------------------------------------------------------
-INSERT INTO categories (nom, description) VALUES
-('Épicerie', 'Produits d\'épicerie sèche et conserves'),
-('Produits frais', 'Fruits, légumes, viandes et produits réfrigérés'),
-('Boissons', 'Eaux, sodas, jus et boissons chaudes'),
-('Hygiène', 'Produits d\'hygiène corporelle et ménagère'),
-('Boulangerie', 'Pain, pâtisserie et viennoiserie');
+INSERT INTO categories (name, description) VALUES
+('Grocery', 'Dry grocery products and canned goods'),
+('Fresh Products', 'Fruits, vegetables, meat and refrigerated products'),
+('Beverages', 'Water, sodas, juices and hot drinks'),
+('Hygiene', 'Personal care and household cleaning products'),
+('Bakery', 'Bread, pastries and viennoiserie');
 
-INSERT INTO produits (categorie_id, reference, nom, description, quantite, stock_min, prix_unitaire) VALUES
-(1, 'RIZ-001', 'Riz Mama 5kg', 'Riz blanc long grain, sac de 5 kg', 24, 10, 150.00),
-(1, 'SUC-002', 'Sucre Cevital 1kg', 'Sucre cristallisé, paquet de 1 kg', 40, 15, 120.00),
-(1, 'HUI-003', 'Huile Elio 1L', 'Huile végétale, bouteille de 1 litre', 40, 10, 220.00),
-(2, 'LAIT-005', 'Lait Candia 1L', 'Lait pasteurisé, bouteille de 1 litre', 10, 6, 150.00),
-(3, 'EAU-006', 'Eau minérale Ifri 1.5L', 'Pack de 6 bouteilles d\'eau 1.5L', 10, 13, 220.00),
-(3, 'SOD-007', 'Boisson gazeuse Hamoud Selecto', 'Bouteille de soda cola 1.5 litre', 0, 10, 100.00),
-(4, 'SAV-008', 'Savon de toilette Dorex', 'Pain de savon 100g', 30, 12, 60.00),
-(4, 'DES-009', 'Détergent lessive Vavo', 'Bidons de lessive 2 kg', 15, 5, 450.00);
+INSERT INTO products (category_id, reference, name, description, quantity, min_stock, unit_price) VALUES
+(1, 'RICE-001', 'Mama Rice 5kg', 'Long grain white rice, 5 kg bag', 24, 10, 150.00),
+(1, 'SUGAR-002', 'Cevital Sugar 1kg', 'Granulated sugar, 1 kg pack', 40, 15, 120.00),
+(1, 'OIL-003', 'Elio Oil 1L', 'Vegetable oil, 1 litre bottle', 40, 10, 220.00),
+(2, 'MILK-004', 'Candia Milk 1L', 'Pasteurized milk, 1 litre bottle', 10, 6, 150.00),
+(3, 'WATER-005', 'Ifri Mineral Water 1.5L', 'Pack of 6 bottles of water 1.5L', 10, 13, 220.00),
+(3, 'SODA-006', 'Hamoud Selecto Soda', 'Cola soda bottle 1.5 litre', 0, 10, 100.00),
+(4, 'SOAP-007', 'Dorex Toilet Soap', '100g soap bar', 30, 12, 60.00),
+(4, 'DETERGENT-008', 'Vavo Laundry Detergent', '2 kg laundry detergent bottles', 15, 5, 450.00);

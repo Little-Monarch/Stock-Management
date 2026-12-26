@@ -1,7 +1,7 @@
-# Configuration locale (contient le mot de passe MySQL) - à ne pas publier
+# Local configuration (contains the MySQL password) - do not publish
 config.php
 
-# Fichiers temporaires / éditeurs
+# Temporary / editor files
 *.swp
 *.swo
 *~

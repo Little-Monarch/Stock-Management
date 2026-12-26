@@ -1,29 +1,29 @@
 <?php
 require 'config.php';
-$pageTitle = 'Tableau de bord';
+$pageTitle = 'Dashboard';
 include 'includes/header.php';
 
-// Statistiques
-$totalProduits = (int) $pdo->query("SELECT COUNT(*) FROM produits")->fetchColumn();
-$totalValeur = (float) $pdo->query("SELECT SUM(quantite * prix_unitaire) FROM produits")->fetchColumn() ?: 0;
-$stockBas = (int) $pdo->query("SELECT COUNT(*) FROM produits WHERE quantite <= stock_min AND quantite > 0")->fetchColumn();
-$rupture = (int) $pdo->query("SELECT COUNT(*) FROM produits WHERE quantite = 0")->fetchColumn();
+// Statistics
+$totalProducts = (int) $pdo->query("SELECT COUNT(*) FROM products")->fetchColumn();
+$totalValue = (float) $pdo->query("SELECT SUM(quantity * unit_price) FROM products")->fetchColumn() ?: 0;
+$lowStock = (int) $pdo->query("SELECT COUNT(*) FROM products WHERE quantity <= min_stock AND quantity > 0")->fetchColumn();
+$outOfStock = (int) $pdo->query("SELECT COUNT(*) FROM products WHERE quantity = 0")->fetchColumn();
 
-// Mouvements récents
-$mouvements = $pdo->query("
-    SELECT m.*, p.nom AS produit_nom 
-    FROM mouvements_stock m 
-    JOIN produits p ON m.produit_id = p.id 
-    ORDER BY m.date_mouvement DESC 
+// Recent movements
+$movements = $pdo->query("
+    SELECT m.*, p.name AS product_name
+    FROM stock_movements m
+    JOIN products p ON m.product_id = p.id
+    ORDER BY m.movement_date DESC
     LIMIT 5
 ")->fetchAll();
 
-// Produits en stock bas
-$alertes = $pdo->query("
-    SELECT id, reference, nom, quantite, stock_min 
-    FROM produits 
-    WHERE quantite <= stock_min AND quantite > 0 
-    ORDER BY quantite ASC 
+// Low stock products
+$alerts = $pdo->query("
+    SELECT id, reference, name, quantity, min_stock
+    FROM products
+    WHERE quantity <= min_stock AND quantity > 0
+    ORDER BY quantity ASC
     LIMIT 5
 ")->fetchAll();
 ?>
@@ -32,32 +32,32 @@ $alertes = $pdo->query("
     <div class="col-md-3">
         <div class="card bg-primary text-white">
             <div class="card-body">
-                <h5 class="card-title">Total produits</h5>
-                <p class="card-text display-4"><?= $totalProduits ?></p>
+                <h5 class="card-title">Total products</h5>
+                <p class="card-text display-4"><?= $totalProducts ?></p>
             </div>
         </div>
     </div>
     <div class="col-md-3">
         <div class="card bg-info text-white">
             <div class="card-body">
-                <h5 class="card-title">Valeur du stock</h5>
-                <p class="card-text display-4"><?= number_format($totalValeur, 2, ',', ' ') ?> DA</p>
+                <h5 class="card-title">Stock value</h5>
+                <p class="card-text display-4"><?= number_format($totalValue, 2, '.', ',') ?> DA</p>
             </div>
         </div>
     </div>
     <div class="col-md-3">
         <div class="card bg-warning text-dark">
             <div class="card-body">
-                <h5 class="card-title">Stock bas</h5>
-                <p class="card-text display-4"><?= $stockBas ?></p>
+                <h5 class="card-title">Low stock</h5>
+                <p class="card-text display-4"><?= $lowStock ?></p>
             </div>
         </div>
     </div>
     <div class="col-md-3">
         <div class="card bg-danger text-white">
             <div class="card-body">
-                <h5 class="card-title">Rupture de stock</h5>
-                <p class="card-text display-4"><?= $rupture ?></p>
+                <h5 class="card-title">Out of stock</h5>
+                <p class="card-text display-4"><?= $outOfStock ?></p>
             </div>
         </div>
     </div>
@@ -67,36 +67,36 @@ $alertes = $pdo->query("
     <div class="col-lg-8">
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Mouvements récents</h5>
-                <a href="mouvements.php" class="btn btn-sm btn-outline-secondary">Voir tous</a>
+                <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Recent movements</h5>
+                <a href="movements.php" class="btn btn-sm btn-outline-secondary">View all</a>
             </div>
             <div class="table-responsive">
                 <table class="table table-hover mb-0">
                     <thead class="table-light">
                         <tr>
                             <th>Date</th>
-                            <th>Produit</th>
+                            <th>Product</th>
                             <th>Type</th>
-                            <th>Quantité</th>
-                            <th>Motif</th>
+                            <th>Quantity</th>
+                            <th>Reason</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach ($mouvements as $m): ?>
+                        <?php foreach ($movements as $m): ?>
                         <tr>
-                            <td><?= date('d/m/Y H:i', strtotime($m['date_mouvement'])) ?></td>
-                            <td><?= htmlspecialchars($m['produit_nom']) ?></td>
+                            <td><?= date('d/m/Y H:i', strtotime($m['movement_date'])) ?></td>
+                            <td><?= htmlspecialchars($m['product_name']) ?></td>
                             <td>
-                                <span class="badge bg-<?= $m['type'] === 'entree' ? 'success' : 'danger' ?>">
-                                    <?= ucfirst($m['type']) ?>
+                                <span class="badge bg-<?= $m['type'] === 'in' ? 'success' : 'danger' ?>">
+                                    <?= $m['type'] === 'in' ? 'In' : 'Out' ?>
                                 </span>
                             </td>
-                            <td><?= $m['type'] === 'entree' ? '+' : '-' ?><?= (int) $m['quantite'] ?></td>
-                            <td><?= htmlspecialchars($m['motif'] ?? '-') ?></td>
+                            <td><?= $m['type'] === 'in' ? '+' : '-' ?><?= (int) $m['quantity'] ?></td>
+                            <td><?= htmlspecialchars($m['reason'] ?? '-') ?></td>
                         </tr>
                         <?php endforeach; ?>
-                        <?php if (empty($mouvements)): ?>
-                        <tr><td colspan="5" class="text-center text-muted">Aucun mouvement enregistré.</td></tr>
+                        <?php if (empty($movements)): ?>
+                        <tr><td colspan="5" class="text-center text-muted">No movements recorded.</td></tr>
                         <?php endif; ?>
                     </tbody>
                 </table>
@@ -106,20 +106,20 @@ $alertes = $pdo->query("
     <div class="col-lg-4">
         <div class="card">
             <div class="card-header">
-                <h5 class="mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Alertes stock bas</h5>
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Low stock alerts</h5>
             </div>
             <div class="list-group list-group-flush">
-                <?php foreach ($alertes as $a): ?>
+                <?php foreach ($alerts as $a): ?>
                 <div class="list-group-item d-flex justify-content-between align-items-center">
                     <div>
-                        <div><?= htmlspecialchars($a['reference']) ?> - <?= htmlspecialchars($a['nom']) ?></div>
-                        <small class="text-muted">Stock : <?= (int) $a['quantite'] ?> / min : <?= (int) $a['stock_min'] ?></small>
+                        <div><?= htmlspecialchars($a['reference']) ?> - <?= htmlspecialchars($a['name']) ?></div>
+                        <small class="text-muted">Stock: <?= (int) $a['quantity'] ?> / min: <?= (int) $a['min_stock'] ?></small>
                     </div>
-                    <a href="modifier_produit.php?id=<?= (int) $a['id'] ?>" class="btn btn-sm btn-outline-primary">Réapprovisionner</a>
+                    <a href="edit_product.php?id=<?= (int) $a['id'] ?>" class="btn btn-sm btn-outline-primary">Restock</a>
                 </div>
                 <?php endforeach; ?>
-                <?php if (empty($alertes)): ?>
-                <div class="list-group-item text-center text-muted py-3">Aucune alerte. Tout va bien !</div>
+                <?php if (empty($alerts)): ?>
+                <div class="list-group-item text-center text-muted py-3">No alerts. All good!</div>
                 <?php endif; ?>
             </div>
         </div>
