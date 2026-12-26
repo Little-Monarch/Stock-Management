@@ -1,0 +1,9 @@
+# Configuration locale (contient le mot de passe MySQL) - à ne pas publier
+config.php
+
+# Fichiers temporaires / éditeurs
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

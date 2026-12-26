@@ -1,0 +1,56 @@
+/* ============================================================
+   Gestion de Stock - Styles personnalisés
+   ============================================================ */
+
+body {
+    padding-top: 72px; /* espace pour la navbar fixe */
+    background-color: #f8f9fa;
+}
+
+.navbar-brand strong {
+    letter-spacing: 0.5px;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    border-radius: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-header {
+    border-radius: 0.75rem 0.75rem 0 0 !important;
+    font-weight: 600;
+}
+
+.badge {
+    font-size: 0.85em;
+    padding: 0.5em 0.75em;
+}
+
+.table thead th {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.btn {
+    border-radius: 0.5rem;
+}
+
+.footer {
+    margin-top: auto;
+}
+
+/* Badge de stock */
+.stock-badge {
+    font-weight: 700;
+    width: 2.5rem;
+    text-align: center;
+}
+
+/* Alerte visuelle */
+.alert {
+    border-radius: 0.6rem;
+}
