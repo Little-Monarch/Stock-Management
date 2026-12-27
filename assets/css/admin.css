@@ -1,0 +1,114 @@
+/* Stock Manager - WordPress admin styles */
+
+.sm-admin .sm-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.sm-admin .sm-stat {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-left: 4px solid #2271b1;
+    border-radius: 4px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sm-admin .sm-stat span {
+    color: #646970;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.sm-admin .sm-stat strong {
+    font-size: 24px;
+    color: #1d2327;
+}
+
+.sm-admin .sm-stat-blue { border-left-color: #2271b1; }
+.sm-admin .sm-stat-cyan { border-left-color: #00a0d2; }
+.sm-admin .sm-stat-orange { border-left-color: #dba617; }
+.sm-admin .sm-stat-red { border-left-color: #d63638; }
+
+.sm-admin .sm-columns {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.sm-admin .sm-panel {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 4px 16px 16px;
+}
+
+.sm-admin .sm-panel-warning { border-top: 3px solid #dba617; }
+.sm-admin .sm-panel-danger { border-top: 3px solid #d63638; }
+
+.sm-admin .sm-alert-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sm-admin .sm-alert-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f1;
+}
+
+.sm-admin .sm-alert-list li:last-child { border-bottom: 0; }
+
+.sm-admin .sm-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 12px 0;
+}
+
+.sm-admin .sm-inline-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 16px 0;
+}
+
+.sm-admin .sm-badge {
+    display: inline-block;
+    min-width: 32px;
+    text-align: center;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    background: #2271b1;
+}
+
+.sm-admin .sm-badge-green { background: #00a32a; }
+.sm-admin .sm-badge-orange { background: #dba617; }
+.sm-admin .sm-badge-red { background: #d63638; }
+
+.sm-admin .sm-row-out td { background: #fcf0f1; }
+.sm-admin .sm-row-low td { background: #fcf9e8; }
+
+.sm-admin .sm-text-green { color: #00a32a; }
+.sm-admin .sm-text-red { color: #d63638; }
+.sm-admin .sm-link-danger { color: #d63638; }
+
+@media (max-width: 960px) {
+    .sm-admin .sm-stats { grid-template-columns: repeat(2, 1fr); }
+    .sm-admin .sm-columns { grid-template-columns: 1fr; }
+}

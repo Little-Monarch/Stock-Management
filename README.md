@@ -1,105 +1,123 @@
-# 📦 Stock Management Website
+# 📦 Stock Management — WordPress Plugin
 
-A complete web application for stock (inventory) management built with **PHP + MySQL**, featuring a Bootstrap 5 interface.
+A supermarket stock (inventory) management system built with **WordPress**. The **Stock Manager** plugin adds a complete inventory workflow to the CMS: products, categories, stock in/out movements, low-stock and out-of-stock alerts, and a dashboard with stock value in **DA (Algerian Dinar)**.
 
-## 🎯 Features
+The plugin was developed as a CMS course project and is published in English.
 
-- **Dashboard**: product count, total stock value, low stock alerts, out-of-stock items
-- **Products**: list, search, category filter, add, edit, delete
-- **Stock movements**: stock in and stock out with dated history
-- **Alerts**: low stock and out-of-stock products
-- **Categories**: manage product categories
-- **Responsive design**: works on desktop, tablet and mobile
+## 📸 Screenshots
+
+| Dashboard | Products |
+|---|---|
+| ![Dashboard](screenshots/dashboard.png) | ![Products](screenshots/products.png) |
+
+| Alerts | Movements |
+|---|---|
+| ![Alerts](screenshots/alerts.png) | ![Movements](screenshots/movements.png) |
+
+## ✨ Features
+
+- **Dashboard**: total products, Stock value (DA), low stock count, out of stock count, recent movements and low stock alerts
+- **Products**: list, search by reference or name, filter by category, add, edit, delete
+- **Categories**: add, delete, product count per category
+- **Stock movements**: stock in and stock out with transactional updates and dated history (type, quantity, reason, user)
+- **Alerts**: low stock (`quantity <= min_stock` and `quantity > 0`) and out of stock (`quantity = 0`)
+- **WordPress admin menu** "Stock Manager" with 8 screens
+- **WordPress pages** using shortcodes, plus an automatic navigation menu
+- **Responsive interface** with custom CSS and JavaScript validation
+- **Security**: prepared SQL statements, output escaping, nonces, capability checks and transactions
 
 ## 🛠️ Technologies
 
-- PHP 8+
-- MySQL / MariaDB
-- Apache
-- Bootstrap 5 (via CDN)
-- PDO for database access (safe against SQL injections)
+- WordPress 7.2 (CMS)
+- PHP 8.5 (plugin development: WordPress APIs, `$wpdb`, shortcodes, hooks)
+- MySQL / MariaDB (tables `wp_sm_categories`, `wp_sm_products`, `wp_sm_movements`)
+- Apache 2
+- HTML5 / CSS3 / JavaScript
 
 ## 📁 Project structure
 
 ```
-stock_management/
-├── database.sql              # Schema and sample data
-├── config.example.php        # Database connection template
-├── index.php                 # Dashboard
-├── products.php              # Product list
-├── add_product.php           # Add a product
-├── edit_product.php          # Edit a product
-├── delete_product.php        # Delete a product
-├── stock_in.php              # Stock in
-├── stock_out.php             # Stock out
-├── movements.php             # Movement history
-├── categories.php            # Category management
-├── alerts.php                # Low stock / out-of-stock alerts
+stock-manager/
+├── stock-manager.php               # Plugin header, constants, hooks
 ├── includes/
-│   ├── header.php
-│   ├── navbar.php
-│   └── footer.php
+│   ├── class-sm-db.php             # Data layer ($wpdb): categories, products, movements, stats
+│   ├── class-sm-helpers.php        # Formatting, input helpers, transactional stock in/out
+│   ├── class-sm-install.php        # Activation: tables (dbDelta), sample data, pages, menu
+│   ├── class-sm-admin.php          # WordPress admin menu and screens
+│   └── class-sm-shortcodes.php     # Front-end shortcodes and form handling
 ├── assets/
-│   ├── css/style.css
-│   └── js/script.js
-└── README.md
+│   ├── css/admin.css               # Admin styles
+│   ├── css/sm.css                  # Front-end application styles
+│   └── js/sm.js                    # Stock-out quantity validation
+└── screenshots/                    # Application screenshots
 ```
 
-## 🚀 Quick start
+## 🗄️ Database tables
 
-### 1. Create the database
+Created automatically when the plugin is activated (charset/collation from WordPress):
 
-Import the `database.sql` file into phpMyAdmin or via the command line:
+| Table | Columns |
+|---|---|
+| `wp_sm_categories` | `id`, `name`, `description`, `created_at` |
+| `wp_sm_products` | `id`, `category_id`, `reference`, `name`, `description`, `quantity`, `min_stock`, `unit_price`, `created_at`, `updated_at` |
+| `wp_sm_movements` | `id`, `product_id`, `type` (`in`/`out`), `quantity`, `movement_date`, `reason`, `user` |
 
-```bash
-mysql -u root -p < database.sql
-```
+Sample data is inserted once: 5 categories and 8 supermarket products (Mama Rice 5kg, Cevital Sugar 1kg, Elio Oil 1L, Candia Milk 1L, Ifri Mineral Water 1.5L, Hamoud Selecto Soda, Dorex Toilet Soap, Vavo Laundry Detergent).
 
-This creates the `stock_management` database, its tables and inserts sample data.
+## 📄 WordPress pages and shortcodes
 
-### 2. Configure MySQL access
+The plugin creates these pages automatically on activation and adds them to a WordPress menu named **Stock Management**:
 
-The `config.php` file is not versioned (it contains your password). Copy the template and adjust it:
+| Page | Slug | Shortcode |
+|---|---|---|
+| Stock Dashboard | `stock-dashboard` | `[stock_manager_dashboard]` |
+| Stock Products | `stock-products` | `[stock_manager_products]` |
+| Add Product | `stock-add-product` | `[stock_manager_add_product]` |
+| Stock Categories | `stock-categories` | `[stock_manager_categories]` |
+| Stock Movements | `stock-movements` | `[stock_manager_movements]` |
+| Stock Alerts | `stock-alerts` | `[stock_manager_alerts]` |
+| Stock In | `stock-in` | `[stock_manager_stock_in]` |
+| Stock Out | `stock-out` | `[stock_manager_stock_out]` |
 
-```bash
-cp config.example.php config.php
-```
+## 🚀 Installation
 
-Then edit `config.php` if your MySQL user has a password:
+1. Copy the plugin folder into WordPress:
 
-```php
-define('DB_USER', 'root');
-define('DB_PASS', 'YOUR_MYSQL_PASSWORD');
-```
+   ```bash
+   sudo cp -r wp-stock-manager /var/www/html/wordpress/wp-content/plugins/stock-manager
+   sudo chown -R www-data:www-data /var/www/html/wordpress/wp-content/plugins/stock-manager
+   ```
 
-### 3. Deploy on Apache
+2. Activate the plugin **Stock Manager** from *Plugins* in the WordPress admin, or with WP-CLI:
 
-Copy the project folder into your web server's document root:
+   ```bash
+   wp --path=/var/www/html/wordpress plugin activate stock-manager
+   ```
 
-```bash
-sudo cp -r stock_management /var/www/html/
-```
+   Activation creates the database tables, sample data, the 8 WordPress pages and the menu.
 
-Then make sure Apache can read the files:
+3. If WooCommerce "Coming soon" mode hides the site, disable it:
 
-```bash
-sudo chown -R www-data:www-data /var/www/html/stock_management
-```
+   ```bash
+   wp --path=/var/www/html/wordpress option update woocommerce_coming_soon no
+   ```
 
-### 4. Open the website
-
-Open your browser at:
-
-```
-http://localhost/stock_management/
-```
+4. Open the site, e.g. `http://localhost/wordpress/index.php/stock-dashboard/`.
 
 ## 🔐 Security
 
-- Prepared statements (PDO) → protection against SQL injections
-- Output escaping (`htmlspecialchars`) → XSS protection
-- Transactions for stock movements (data consistency)
+- **SQL injection**: `$wpdb->prepare()` with `%s`, `%d`, `%f` placeholders and `$wpdb->insert()` / `$wpdb->update()` with format arrays
+- **XSS**: `esc_html()`, `esc_attr()`, `esc_textarea()` and `esc_url()` on all output
+- **CSRF**: WordPress nonces (`wp_nonce_field()`, `check_admin_referer()`, `wp_nonce_url()`, `wp_verify_nonce()`)
+- **Authorization**: `current_user_can( 'manage_options' )` for admin actions
+- **Direct access**: `if ( ! defined( 'ABSPATH' ) ) { exit; }` in every PHP file
+- **Stock consistency**: server-side quantity check and transactional `START TRANSACTION` / `COMMIT` / `ROLLBACK` for each movement
 
-## 📄 License
+## 👤 Author
 
-Educational project realized as part of a CMS / stock management assignment.
+- **MO7** — Little-Monarch
+- GitHub: https://github.com/Little-Monarch/Stock-Management
+
+## 📜 License
+
+GPL-2.0-or-later
